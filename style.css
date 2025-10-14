@@ -1,0 +1,555 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    color: black;
+}
+
+
+
+/* Header e Navegação */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-brand h1 {
+    color: #2d5a27;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-menu a:hover {
+    color: #2d5a27;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #2d5a27;
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    margin-top: 80px;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="flower" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23flower)"/></svg>');
+    opacity: 0.3;
+}
+
+.hero-content {
+    flex: 1;
+    padding: 2rem;
+    z-index: 2;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.cta-button {
+    display: inline-block;
+    background: #2d5a27;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(45, 90, 39, 0.3);
+}
+
+.cta-button:hover {
+    background: #1e3a1b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(45, 90, 39, 0.4);
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    position: relative;
+}
+
+.flower-illustration {
+    font-size: 15rem;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Seções */
+.section {
+    padding: 5rem 0;
+    background: white;
+}
+
+.section:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #2d5a27;
+}
+
+.section-intro {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Grid de Partes */
+.parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.part-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.part-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-color: #2d5a27;
+}
+
+.part-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.part-card h3 {
+    color: #2d5a27;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.part-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Seção Importância */
+.importance-section {
+    background: linear-gradient(135deg, #2d5a27 0%, #4a7c59 100%);
+    color: black;
+}
+
+.importance-section h2 {
+    color: black;
+}
+
+.importance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.importance-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.importance-item h3 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.ecosystem-importance {
+    margin-top: 4rem;
+}
+
+.ecosystem-importance h3 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.ecosystem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.eco-card {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 2rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+}
+
+.eco-card h4 {
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+/* Seção Interativa */
+.interactive-section {
+    background: #f8f9fa;
+    text-align: center;
+}
+
+.flower-diagram {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin: 3rem auto;
+    background: radial-gradient(circle, #fff 30%, #f0f0f0 100%);
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.flower-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.part {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pistil {
+    width: 40px;
+    height: 40px;
+    background: #ffeb3b;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.stamen {
+    width: 60px;
+    height: 8px;
+    background: #ff9800;
+    border-radius: 4px;
+    margin: 2px 0;
+}
+
+.stamen:nth-child(2) { transform: rotate(45deg); }
+.stamen:nth-child(3) { transform: rotate(90deg); }
+.stamen:nth-child(4) { transform: rotate(135deg); }
+
+.petals {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.petal {
+    position: absolute;
+    width: 80px;
+    height: 120px;
+    background: linear-gradient(to bottom, #e91e63, #f06292);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform-origin: center bottom;
+}
+
+.petal-1 { top: 20px; left: 50%; transform: translateX(-50%) rotate(0deg); }
+.petal-2 { top: 60px; right: 40px; transform: rotate(72deg); }
+.petal-3 { bottom: 80px; right: 20px; transform: rotate(144deg); }
+.petal-4 { bottom: 80px; left: 20px; transform: rotate(216deg); }
+.petal-5 { top: 60px; left: 40px; transform: rotate(288deg); }
+
+.sepals {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.sepal {
+    position: absolute;
+    width: 30px;
+    height: 60px;
+    background: #4caf50;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sepal-1 { top: 40px; left: 50%; transform: translateX(-50%) rotate(0deg); }
+.sepal-2 { top: 80px; right: 60px; transform: rotate(72deg); }
+.sepal-3 { bottom: 100px; right: 40px; transform: rotate(144deg); }
+.sepal-4 { bottom: 100px; left: 40px; transform: rotate(216deg); }
+.sepal-5 { top: 80px; left: 60px; transform: rotate(288deg); }
+
+.stem {
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 100px;
+    background: linear-gradient(to bottom, #4caf50, #2e7d32);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.part-label {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.part:hover .part-label,
+.petal:hover + .part-label,
+.sepal:hover + .part-label {
+    opacity: 1;
+}
+
+.part:hover,
+.petal:hover,
+.sepal:hover,
+.stem:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+.info-display {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: rgba(45, 90, 39, 0.1);
+    border-radius: 10px;
+    
+}
+
+#hover-info {
+    font-size: 1.1rem;
+    color: #2d5a27;
+    font-weight: 500;
+}
+
+/* Footer */
+.footer {
+    background: #2d5a27;
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.footer p {
+    margin: 0.5rem 0;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .nav-menu {
+        margin-top: 1rem;
+        gap: 1rem;
+    }
+    
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1rem;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .flower-illustration {
+        font-size: 8rem;
+    }
+    
+    .parts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .flower-diagram {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .petal {
+        width: 60px;
+        height: 90px;
+    }
+    
+    .sepal {
+        width: 25px;
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero p {
+        font-size: 1.1rem;
+    }
+    
+    .section h2 {
+        font-size: 2rem; 
+    }
+    
+    .flower-diagram {
+        width: 250px;
+        height: 250px;
+    }
+}
+
+/* Animações de entrada */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.part-card,
+.importance-item,
+.eco-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.part-card:nth-child(2) { animation-delay: 0.1s; }
+.part-card:nth-child(3) { animation-delay: 0.2s; }
+.part-card:nth-child(4) { animation-delay: 0.3s; }
+.part-card:nth-child(5) { animation-delay: 0.4s; }
+.part-card:nth-child(6) { animation-delay: 0.5s; }
+
+.imagem-centralizada {
+    /* 1. Define a imagem como um bloco */
+    display: block;
+
+    /* 2. Limita a largura da imagem (opcional, mas recomendado) */
+    max-width: 100%;
+    height: auto;
+
+    /* 3. A "mágica" para centralizar o bloco */
+    margin-left: auto;
+    margin-right: auto;
+    /* (Ou simplesmente: margin: 0 auto; para remover margem superior/inferior e centralizar laterais) */
+}
